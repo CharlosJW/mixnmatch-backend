@@ -1,0 +1,42 @@
+# Backend Express API
+
+Express + TypeScript + PostgreSQL backend structured around a layered architecture (`models` → `repositories` → `services` → `controllers` → `routes`).
+
+## Setup & Run
+
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables**
+   Create a `.env` file in the project root:
+   ```env
+   PORT=3000
+   DATABASE_URL=postgresql://postgres:your_password@localhost:5432/your_database_name
+   ```
+
+3. **Run the database schema**
+   Make sure the `users` table (and remaining ERD tables) are created in your PostgreSQL database.
+
+4. **Start the development server**
+   ```bash
+   npm run test
+   ```
+
+## Current API Endpoints
+
+| Method | Endpoint | Description | Request Body | Success Response |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/health` | Check if the server is running | None | `200 OK` (`{"status":"ok"}`) |
+| `GET` | `/api/users` | Get all users | None | `200 OK` (Array of users) |
+| `GET` | `/api/users/:id` | Get a single user by UUID | None | `200 OK` (User object) |
+| `POST` | `/api/users` | Create a new user | `{"name": "...", "email": "...", "avatarUrl"?: "..."}` | `201 Created` (Created user) |
+| `PATCH` | `/api/users/:id` | Update user fields by UUID | `{"name"?: "...", "email"?: "...", "avatarUrl"?: "..."}` | `200 OK` (Updated user) |
+| `DELETE` | `/api/users/:id` | Delete a user by UUID | None | `204 No Content` |
+
+## Upcoming Modules (From ERD)
+
+* Groups & Group Members
+* Activities & Teams
+* Team Members, Messages & Availabilities

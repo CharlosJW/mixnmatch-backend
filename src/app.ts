@@ -1,0 +1,26 @@
+import express from 'express';
+import userRoutes from './routes/user.route.js';
+import { errorMiddleware } from './middleware/error.middleware.js';
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+
+app.get('/', (_req, res) => {
+  res.json({ message: 'API is running' });
+});
+
+app.get('/hc', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
+app.use('/api/users', userRoutes);
+
+app.use(errorMiddleware);
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
+
+export default app;
