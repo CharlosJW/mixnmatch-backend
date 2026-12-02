@@ -35,7 +35,7 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 | `PATCH` | `/api/users/:id` | Update user fields by UUID | `{"name"?: "...", "email"?: "...", "avatarUrl"?: "..."}` | `200 OK` (Updated user) |
 | `DELETE` | `/api/users/:id` | Delete a user by UUID | None | `204 No Content` |
 
-## Upcoming Modules (From ERD)
+## Planned
 
 * Groups & Group Members
 * Activities & Teams
