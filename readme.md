@@ -34,6 +34,11 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 | `POST` | `/api/users` | Create a new user | `{"name": "...", "email": "...", "avatarUrl"?: "..."}` | `201 Created` (Created user) |
 | `PATCH` | `/api/users/:id` | Update user fields by UUID | `{"name"?: "...", "email"?: "...", "avatarUrl"?: "..."}` | `200 OK` (Updated user) |
 | `DELETE` | `/api/users/:id` | Delete a user by UUID | None | `204 No Content` |
+| `GET` | `/api/groups` | Get all groups | None | `200 OK` (Array of groups) |
+| `GET` | `/api/groups/:id` | Get a single group by UUID | None | `200 OK` (Group object) |
+| `POST` | `/api/groups` | Create a new group | `{"name": "...", "inviteCode"?: "...", "requireApproval"?: false, "membersCanInvite"?: true, "adminsCanCreateActivities"?: false}` | `201 Created` (Created group) |
+| `PATCH` | `/api/groups/:id` | Update group settings by UUID | `{"name"?: "...", "inviteCode"?: "...", "requireApproval"?: boolean, "membersCanInvite"?: boolean, "adminsCanCreateActivities"?: boolean}` | `200 OK` (Updated group) |
+| `DELETE` | `/api/groups/:id` | Delete a group by UUID | None | `204 No Content` |
 
 ## Planned
 
