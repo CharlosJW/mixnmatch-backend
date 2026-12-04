@@ -28,7 +28,7 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 
 | Method | Endpoint | Description | Request Body | Success Response |
 | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Check if the server is running | None | `200 OK` (`{"status":"ok"}`) |
+| `GET` | `/hc` | Check if the server is running | None | `200 OK` (`{"status":"ok"}`) |
 | `GET` | `/api/users` | Get all users | None | `200 OK` (Array of users) |
 | `GET` | `/api/users/:id` | Get a single user by UUID | None | `200 OK` (User object) |
 | `POST` | `/api/users` | Create a new user | `{"name": "...", "email": "...", "avatarUrl"?: "..."}` | `201 Created` (Created user) |
