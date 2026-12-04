@@ -1,5 +1,6 @@
 import express from 'express';
 import userRoutes from './routes/user.route.js';
+import groupRoutes from './routes/group.route.js';
 import { errorMiddleware } from './middleware/error.middleware.js';
 
 const app = express();
@@ -16,6 +17,7 @@ app.get('/hc', (_req, res) => {
 });
 
 app.use('/api/users', userRoutes);
+app.use('/api/groups', groupRoutes);
 
 app.use(errorMiddleware);
 
