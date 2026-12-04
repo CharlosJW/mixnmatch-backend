@@ -8,16 +8,16 @@ export class userController {
 
     getAll = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.json(await this.service.getAll());
-        } catch (e) {
+            res.status(200).json(await this.service.getAll());
+        } catch(e) {
             next(e);
         }
     }
 
     getOne = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.json(await this.service.getById(req.params.id as string));
-        } catch (e) {
+            res.status(200).json(await this.service.getById(req.params.id as string));
+        } catch(e) {
             next(e);
         }
     }
@@ -25,15 +25,15 @@ export class userController {
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
             res.status(201).json(await this.service.create(req.body));
-        } catch (e) {
+        } catch(e) {
             next(e);
         }
     }
 
     update = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.json(await this.service.update(req.params.id as string, req.body));
-        } catch (e) {
+            res.status(200).json(await this.service.update(req.params.id as string, req.body));
+        } catch(e) {
             next(e);
         }
     }
@@ -42,7 +42,7 @@ export class userController {
         try {
             await this.service.remove(req.params.id as string);
             res.status(204).send()
-        } catch (e) {
+        } catch(e) {
             next(e);
         }
     }

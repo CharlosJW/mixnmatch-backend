@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { GroupController } from "../controllers/group.controller.js";
+
+
+const router = Router();
+const g = new GroupController();
+
+router.get('/', g.getAll);
+router.get('/:id', g.getOne);
+router.get('/:inviteCode', g.getByInviteCode);
+router.get('/', g.create);
+router.get('/:id', g.update);
+router.get('/:id', g.delete);
+
+export default router;

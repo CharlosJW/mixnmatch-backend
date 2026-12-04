@@ -23,10 +23,10 @@ export class userRepository {
             FROM users 
             WHERE id = $1`, 
             [id]);
-        return rows[0] ? mapRow(rows[0]): null;
+        return rows[0] ? mapRow(rows[0]) : null;
     }
 
-    async create(name: string, email: string, avatarUrl: string | null){
+    async create(name: string, email: string, avatarUrl: string | null) {
         const {rows} = await pool.query(
             `INSERT INTO users(name, email, avatar_url) 
             VALUES ($1, $2, $3)`, 
@@ -41,8 +41,8 @@ export class userRepository {
                 email = COALESCE($2, email),
                 avatar_url = COALESCE($3, avatar_url)
             WHERE id: $4`, 
-            [data.name ?? null, data.email ?? null, data.avatarUrl ?? null]);
-        return rows[0] ? mapRow(rows[0]): null;
+            [data.name ?? null, data.email ?? null, data.avatarUrl ?? null, id]);
+        return rows[0] ? mapRow(rows[0]) : null;
     }
 
     async remove(id: string) {
