@@ -21,7 +21,7 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 
 4. **Start the development server**
    ```bash
-   npm run test
+   npm run dev
    ```
 
 ## Current API Endpoints
