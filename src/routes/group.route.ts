@@ -9,7 +9,7 @@ router.get('/', g.getAll);
 router.get('/:id', g.getOne);
 router.get('/:inviteCode', g.getByInviteCode);
 router.post('/', g.create);
-router.put('/:id', g.update);
+router.patch('/:id', g.update);
 router.delete('/:id', g.delete);
 
 export default router;

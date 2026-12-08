@@ -13,7 +13,7 @@ export class GroupService {
         return this.repo.findAll();
     }
 
-    async getOne(id: string) {
+    async getById(id: string) {
         const group = await this.repo.findById(id);
         if (!group) throw new AppError(404, "Group not found");
         return group;

@@ -17,7 +17,7 @@ export class GroupController {
 
     getOne = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.status(200).json(await this.service.getOne(req.params.id as string));
+            res.status(200).json(await this.service.getById(req.params.id as string));
         } catch(e) {
             next(e);
         }

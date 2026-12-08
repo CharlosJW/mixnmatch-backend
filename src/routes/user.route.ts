@@ -7,7 +7,7 @@ const c = new userController();
 router.get('/', c.getAll);
 router.get('/:id', c.getOne);
 router.post('/', c.create);
-router.put('/:id', c.update);
+router.patch('/:id', c.update);
 router.delete('/:id', c.delete);
 
 export default router;
