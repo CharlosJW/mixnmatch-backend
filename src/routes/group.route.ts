@@ -8,8 +8,8 @@ const g = new GroupController();
 router.get('/', g.getAll);
 router.get('/:id', g.getOne);
 router.get('/:inviteCode', g.getByInviteCode);
-router.get('/', g.create);
-router.get('/:id', g.update);
-router.get('/:id', g.delete);
+router.post('/', g.create);
+router.put('/:id', g.update);
+router.delete('/:id', g.delete);
 
 export default router;
