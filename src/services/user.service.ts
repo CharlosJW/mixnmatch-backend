@@ -16,11 +16,11 @@ export class UserService {
         return user;
     }
 
-    async create(body: {name?: string, email?: string, avatarUrl?:string | null}) {
+    async create(body: {name?: string, email?: string, password: string, avatarUrl?:string | null}) {
         if(!body.name?.trim() || !body.email?.trim()) {
             throw new AppError(400, "Name and email are required");
         }
-        return this.repo.create(body.name.trim(), body.email.trim().toLowerCase(), body.avatarUrl?? null);
+        return this.repo.create(body.name.trim(), body.email.trim().toLowerCase(), body.password.trim(), body.avatarUrl?? null);
     }
 
     async update(id:string, body: {name?: string, email?: string, avatarUrl?: string | null}) {

@@ -5,6 +5,7 @@ const mapRow = (r: any): User => ({
   id: r.id,
   name: r.name,
   email: r.email,
+  password: r.password,
   avatarUrl: r.avatar_url,
   createdAt: r.created_at,
 });
@@ -26,24 +27,25 @@ export class userRepository {
         return rows[0] ? mapRow(rows[0]) : null;
     }
 
-    async create(name: string, email: string, avatarUrl: string | null) {
+    async create(name: string, email: string, password:string, avatarUrl: string | null) {
         const {rows} = await pool.query(
-            `INSERT INTO users(name, email, avatar_url) 
-            VALUES ($1, $2, $3)
+            `INSERT INTO users(name, email, password, avatar_url) 
+            VALUES ($1, $2, $3, $4)
             RETURNING *`, 
-            [name, email, avatarUrl ?? null]);
+            [name, email, password, avatarUrl ?? null]);
         return mapRow(rows[0]);
     }
 
-    async update(id: string, data: Partial<Pick<User, 'name' | 'email' | 'avatarUrl'>>) {
+    async update(id: string, data: Partial<Pick<User, 'name' | 'email' | 'password' | 'avatarUrl'>>) {
         const {rows} = await pool.query(
             `UPDATE users
             SET name = COALESCE($1, name),
                 email = COALESCE($2, email),
-                avatar_url = COALESCE($3, avatar_url)
-            WHERE id: $4
+                password = COALESCE($3, password),
+                avatar_url = COALESCE($4, avatar_url)
+            WHERE id: $5
             RETURNING *`, 
-            [data.name ?? null, data.email ?? null, data.avatarUrl ?? null, id]);
+            [data.name, data.email, data.password, data.avatarUrl, id]);
         return rows[0] ? mapRow(rows[0]) : null;
     }
 
