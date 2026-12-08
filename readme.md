@@ -31,7 +31,7 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 | `GET` | `/hc` | Check if the server is running | None | `200 OK` (`{"status":"ok"}`) |
 | `GET` | `/api/users` | Get all users | None | `200 OK` (Array of users) |
 | `GET` | `/api/users/:id` | Get a single user by UUID | None | `200 OK` (User object) |
-| `POST` | `/api/users` | Create a new user | `{"name": "...", "email": "...", "avatarUrl"?: "..."}` | `201 Created` (Created user) |
+| `POST` | `/api/users` | Create a new user | `{"name": "...", "email": "...", "password": "...", "avatarUrl"?: "..."}` | `201 Created` (Created user) |
 | `PATCH` | `/api/users/:id` | Update user fields by UUID | `{"name"?: "...", "email"?: "...", "avatarUrl"?: "..."}` | `200 OK` (Updated user) |
 | `DELETE` | `/api/users/:id` | Delete a user by UUID | None | `204 No Content` |
 | `GET` | `/api/groups` | Get all groups | None | `200 OK` (Array of groups) |
