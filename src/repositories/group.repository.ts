@@ -44,7 +44,8 @@ export class GroupRepository {
     async create(name: string, inviteCode: string, requireApproval: boolean, membersCanInvite: boolean, AdminsCanCreateActivity: boolean) {
         const {rows} = await pool.query(
             `INSERT INTO groups(name, invite_code, require_approval, members_can_invite, admins_can_create_activities)
-            VALUES ($1, $2, $3, $4, $5)`,
+            VALUES ($1, $2, $3, $4, $5)
+            RETURNING *`,
             [name, inviteCode, membersCanInvite, AdminsCanCreateActivity]
         );
         return mapRow(rows[0]);
@@ -57,8 +58,9 @@ export class GroupRepository {
                 invite_code = COALESCE($2, invite_code)
                 require_approval = COALESCE($3, require_approval)
                 members_can_invite = COALESCE($4, members_can_invite)
-                admins_can_create_activities = COALESCE($5, admins_can_create_activities)`,
-                [data.name, data.inviteCode, data.requireApproval, data.membersCanInvite, data.adminsCanCreateActivities]
+                admins_can_create_activities = COALESCE($5, admins_can_create_activities)
+            RETURNING *`,
+            [data.name, data.inviteCode, data.requireApproval, data.membersCanInvite, data.adminsCanCreateActivities]
         );
         return rows[0] ? mapRow(rows[0]) : null;
     }

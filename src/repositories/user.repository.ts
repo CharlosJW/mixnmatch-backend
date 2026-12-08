@@ -29,7 +29,8 @@ export class userRepository {
     async create(name: string, email: string, avatarUrl: string | null) {
         const {rows} = await pool.query(
             `INSERT INTO users(name, email, avatar_url) 
-            VALUES ($1, $2, $3)`, 
+            VALUES ($1, $2, $3)
+            RETURNING *`, 
             [name, email, avatarUrl ?? null]);
         return mapRow(rows[0]);
     }
@@ -40,7 +41,8 @@ export class userRepository {
             SET name = COALESCE($1, name),
                 email = COALESCE($2, email),
                 avatar_url = COALESCE($3, avatar_url)
-            WHERE id: $4`, 
+            WHERE id: $4
+            RETURNING *`, 
             [data.name ?? null, data.email ?? null, data.avatarUrl ?? null, id]);
         return rows[0] ? mapRow(rows[0]) : null;
     }
