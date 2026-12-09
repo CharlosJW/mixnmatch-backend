@@ -1,12 +1,13 @@
 import { Router } from 'express';
-import { create, getAll, getOne, remove, update } from '../controllers/group_member.controller.js';
+import { GroupMemberController } from '../controllers/group_member.controller.js';
 
 const router = Router();
+const gm = new GroupMemberController()
 
-router.get('/', getAll);
-router.get('/:id', getOne);
-router.post('/', create);
-router.patch('/:id', update);
-router.delete('/:id', remove);
+router.get('/', gm.getAll);
+router.get('/:id',gm.getOne);
+router.post('/', gm.create);
+router.patch('/:id', gm.update);
+router.delete('/:id', gm.delete);
 
 export default router;

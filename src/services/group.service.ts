@@ -25,12 +25,23 @@ export class GroupService {
         return group;
     }
 
-    async create(body: {name?: string, inviteCode?: string, requireApproval?: boolean, membersCanInvite?: boolean, adminsCanCreateActivities?: boolean}) {
+    async create(body: {
+        name?: string, 
+        inviteCode?: string, 
+        requireApproval?: boolean, 
+        membersCanInvite?: boolean, 
+        adminsCanCreateActivities?: boolean
+    }) {
         if(!body.name?.trim()) {
             throw new AppError(400, "Group name is required");
         }
         const inviteCode = body.inviteCode?.trim().toUpperCase() || generateInviteCode();
-        return this.repo.create(body.name.trim(), inviteCode, body.requireApproval ?? false, body.membersCanInvite ?? true, body.adminsCanCreateActivities ?? true);
+        return this.repo.create(
+            body.name.trim(), 
+            inviteCode, 
+            body.requireApproval ?? false, 
+            body.membersCanInvite ?? true, 
+            body.adminsCanCreateActivities ?? true);
     }
 
     async update(id: string, body: {name?: string, inviteCode?: string, requireApproval?: boolean, membersCanInvite?: boolean, adminsCanCreateActivities?: boolean}) {

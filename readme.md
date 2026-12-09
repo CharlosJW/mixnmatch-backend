@@ -17,7 +17,7 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
    ```
 
 3. **Run the database schema**
-   Make sure the `users`, `groups`, and `group_members` tables (and remaining ERD tables) are created in your PostgreSQL database.
+   Make sure the `users`, `groups`, `group_members`, and `activities` tables (and remaining ERD tables) are created in your PostgreSQL database.
 
 4. **Start the development server**
    ```bash
@@ -44,8 +44,13 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 | `POST` | `/api/group-members` | Add a member to a group | `{"groupId": "...", "userId": "...", "role"?: "member", "status"?: "active", "muted"?: false}` | `201 Created` (Created group member) |
 | `PATCH` | `/api/group-members/:id` | Update membership role, status, or mute state | `{"role"?: "owner" \| "admin" \| "member", "status"?: "pending" \| "active", "muted"?: boolean}` | `200 OK` (Updated group member) |
 | `DELETE` | `/api/group-members/:id` | Remove a member from a group | None | `204 No Content` |
+| `GET` | `/api/activities` | Get activities (optional `?groupId=` or `?createdBy=`) | None | `200 OK` (Array of activities) |
+| `GET` | `/api/activities/:id` | Get a single activity by UUID | None | `200 OK` (Activity object) |
+| `POST` | `/api/activities` | Create a new activity in a group | `{"groupId": "...", "createdBy": "...", "title": "...", "description"?: "...", "location"?: "...", "scheduledAt"?: "...", "status"?: "upcoming"}` | `201 Created` (Created activity) |
+| `PATCH` | `/api/activities/:id` | Update activity details or status by UUID | `{"title"?: "...", "description"?: "...", "location"?: "...", "scheduledAt"?: "...", "status"?: "upcoming" \| "ongoing" \| "completed" \| "cancelled"}` | `200 OK` (Updated activity) |
+| `DELETE` | `/api/activities/:id` | Delete an activity by UUID | None | `204 No Content` |
 
 ## Planned
 
-- Activities & Teams
-- Team Members, Messages & Availabilities
+- Teams & Team Members
+- Messages & Availabilities

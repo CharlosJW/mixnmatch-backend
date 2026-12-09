@@ -61,7 +61,13 @@ export class GroupMemberRepository {
         return rows[0] ? mapRow(rows[0]) : null;
     }
 
-    async create(groupId: string, userId: string, role: GroupMemberRole, status: GroupMemberStatus, muted: boolean = false) {
+    async create(
+        groupId: string, 
+        userId: string, 
+        role: GroupMemberRole, 
+        status: GroupMemberStatus, 
+        muted: boolean = false
+    ) {
         const {rows} = await pool.query(
             `INSERT INTO group_members(group_id, user_id, role, status, muted)
             VALUES($1, $2, $3, $4, $5)

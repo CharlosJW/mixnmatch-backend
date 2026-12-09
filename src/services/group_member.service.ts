@@ -36,7 +36,13 @@ export class GroupMemberService {
         return groupMember;
     }
 
-    async create(body: {groupId?: string, userId?: string, role?: GroupMemberRole, status?: GroupMemberStatus, muted?: boolean}) {
+    async create(body: {
+        groupId?: string, 
+        userId?: string, 
+        role?: GroupMemberRole, 
+        status?: GroupMemberStatus, 
+        muted?: boolean
+    }) {
         if(!body.groupId?.trim()) throw new AppError(400, "Group ID is required");
         if(!body.userId?.trim()) throw new AppError(400, "User ID is required");
         const role: GroupMemberRole = body.role ?? 'member';
@@ -52,10 +58,21 @@ export class GroupMemberService {
         const status: GroupMemberStatus = body.status ?? defaultStatus;
         if(!STATUS.includes(status)) throw new AppError(400, "Invalid status. Must be pending or active");
 
-        return this.repo.create(body.groupId.trim(), body.userId.trim(), role, status, body.muted ?? false);
+        return this.repo.create(
+            body.groupId.trim(), 
+            body.userId.trim(), 
+            role, status, 
+            body.muted ?? false);
     }
 
-    async update(id: string, body: {role?: GroupMemberRole, status?: GroupMemberStatus, muted?: boolean}) {
+    async update(
+        id: string, 
+        body: {
+            role?: GroupMemberRole, 
+            status?: GroupMemberStatus, 
+            muted?: boolean
+        }
+    ) {
         if(body.role !== undefined && !ROLES.includes(body.role)) {
             throw new AppError(400, "Invalid role. Must be owner, admin, or member");
         }

@@ -41,7 +41,13 @@ export class GroupRepository {
         return rows[0] ? mapRow(rows[0]) : null;
     }
 
-    async create(name: string, inviteCode: string, requireApproval: boolean, membersCanInvite: boolean, AdminsCanCreateActivity: boolean) {
+    async create(
+        name: string, 
+        inviteCode: string, 
+        requireApproval: boolean, 
+        membersCanInvite: boolean, 
+        AdminsCanCreateActivity: boolean
+    ) {
         const {rows} = await pool.query(
             `INSERT INTO groups(name, invite_code, require_approval, members_can_invite, admins_can_create_activities)
             VALUES ($1, $2, $3, $4, $5)
@@ -51,7 +57,10 @@ export class GroupRepository {
         return mapRow(rows[0]);
     }
 
-    async update(id: string, data: Partial<Pick<Group, 'name' | 'inviteCode' | 'requireApproval' | 'membersCanInvite' | 'adminsCanCreateActivities'>>) {
+    async update(
+        id: string, 
+        data: Partial<Pick<Group, 'name' | 'inviteCode' | 'requireApproval' | 'membersCanInvite' | 'adminsCanCreateActivities'>>
+    ) {
         const {rows} = await pool.query(
             `UPDATE groups
             SET name = COALESCE($1, name)
@@ -60,7 +69,12 @@ export class GroupRepository {
                 members_can_invite = COALESCE($4, members_can_invite)
                 admins_can_create_activities = COALESCE($5, admins_can_create_activities)
             RETURNING *`,
-            [data.name, data.inviteCode, data.requireApproval, data.membersCanInvite, data.adminsCanCreateActivities]
+            [
+                data.name, 
+                data.inviteCode, 
+                data.requireApproval, 
+                data.membersCanInvite, 
+                data.adminsCanCreateActivities]
         );
         return rows[0] ? mapRow(rows[0]) : null;
     }
