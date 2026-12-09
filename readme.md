@@ -17,7 +17,7 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
    ```
 
 3. **Run the database schema**
-   Make sure the `users`, `groups`, `group_members`, and `activities` tables (and remaining ERD tables) are created in your PostgreSQL database.
+   Make sure the `users`, `groups`, `group_members`, `activities`, and `teams` tables (and remaining ERD tables) are created in your PostgreSQL database.
 
 4. **Start the development server**
    ```bash
@@ -49,8 +49,13 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 | `POST` | `/api/activities` | Create a new activity in a group | `{"groupId": "...", "createdBy": "...", "title": "...", "description"?: "...", "location"?: "...", "scheduledAt"?: "...", "status"?: "upcoming"}` | `201 Created` (Created activity) |
 | `PATCH` | `/api/activities/:id` | Update activity details or status by UUID | `{"title"?: "...", "description"?: "...", "location"?: "...", "scheduledAt"?: "...", "status"?: "upcoming" \| "ongoing" \| "completed" \| "cancelled"}` | `200 OK` (Updated activity) |
 | `DELETE` | `/api/activities/:id` | Delete an activity by UUID | None | `204 No Content` |
+| `GET` | `/api/teams` | Get teams (optional `?activityId=`) | None | `200 OK` (Array of teams) |
+| `GET` | `/api/teams/:id` | Get a single team by UUID | None | `200 OK` (Team object) |
+| `POST` | `/api/teams` | Create a new team for an activity | `{"activityId": "...", "name": "..."}` | `201 Created` (Created team) |
+| `PATCH` | `/api/teams/:id` | Update team name by UUID | `{"name"?: "..."}` | `200 OK` (Updated team) |
+| `DELETE` | `/api/teams/:id` | Delete a team by UUID | None | `204 No Content` |
 
 ## Planned
 
-- Teams & Team Members
+- Team Members
 - Messages & Availabilities
