@@ -30,9 +30,9 @@ Express + TypeScript + PostgreSQL backend structured around a layered architectu
 To get a randomized 32-characters for the JWT_SECRET. Run this command in terminal:
 
 - (macOs/Linux/Git Bash/WSL)
-```bash
-openssl rand -hex 32
-```
+   ```bash
+   openssl rand -hex 32
+   ```
 
 
 ## Current API Endpoints
