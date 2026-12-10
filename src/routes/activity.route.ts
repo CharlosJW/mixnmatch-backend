@@ -1,13 +1,13 @@
-import { Router } from 'express';
-import { ActivityController } from '../controllers/activity.controller.js';
+import { Router } from "express";
+import { ActivityController } from "../controllers/activity.controller.js";
 
 const router = Router();
-const a = new ActivityController()
+const c = new ActivityController();
 
-router.get('/', a.getAll);
-router.get('/:id', a.getOne);
-router.post('/', a.create);
-router.patch('/:id', a.update);
-router.delete('/:id', a.delete);
+router.get("/", c.getAll);
+router.get("/:id", c.getOne);
+router.post("/", c.create);
+router.patch("/:id", c.update);
+router.delete("/:id", c.delete);
 
 export default router;

@@ -1,13 +1,13 @@
-export type ActivityStatus = 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
+export type ActivityJoinMode = "self_pick" | "random" | "admin_assign";
+export type ActivityStatus = "draft" | "picking" | "final";
 
 export interface Activity {
   id: string;
   groupId: string;
   createdBy: string;
-  title: string;
-  description: string | null;
-  location: string | null;
-  scheduledAt: Date | null;
+  name: string;
+  joinMode: ActivityJoinMode;
   status: ActivityStatus;
-  createdAt: Date;
+  pickDeadline: Date | null;
+  randomizeAfterDeadline: boolean;
 }

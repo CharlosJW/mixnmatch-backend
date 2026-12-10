@@ -5,7 +5,8 @@ const mapRow = (r: any): Team => ({
   id: r.id,
   activityId: r.activity_id ?? r.activityId,
   name: r.name,
-  createdAt: r.created_at ?? r.createdAt,
+  capacity: Number(r.capacity),
+  position: Number(r.position ?? 0),
 });
 
 export class TeamRepository {
@@ -37,23 +38,25 @@ export class TeamRepository {
     return rows.map(mapRow);
   }
 
-  async create(activityId: string, name: string) {
+  async create(activityId: string, name: string, capacity: number, position: number = 0) {
     const {rows} = await pool.query(
-      `INSERT INTO teams (activity_id, name)
-       VALUES ($1, $2)
+      `INSERT INTO teams (activity_id, name, capacity, "position")
+       VALUES ($1, $2, $3, $4)
        RETURNING *`,
-      [activityId, name]
+      [activityId, name, capacity, position]
     );
     return mapRow(rows[0]);
   }
 
-  async update(id: string, data: Partial<Pick<Team, "name">>) {
+  async update(id: string, data: Partial<Pick<Team, "name" | "capacity" | "position">>) {
     const { rows } = await pool.query(
       `UPDATE teams
-       SET name = COALESCE($1, name)
-       WHERE id = $2
+       SET name = COALESCE($1, name),
+           capacity = COALESCE($2, capacity),
+           "position" = COALESCE($3, "position")
+       WHERE id = $4
        RETURNING *`,
-      [data.name ?? null, id]
+      [data.name ?? null, data.capacity ?? null, data.position ?? null, id]
     );
     return rows[0] ? mapRow(rows[0]) : null;
   }

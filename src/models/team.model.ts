@@ -2,5 +2,6 @@ export interface Team {
   id: string;
   activityId: string;
   name: string;
-  createdAt: Date;
+  capacity: number;
+  position: number;
 }
