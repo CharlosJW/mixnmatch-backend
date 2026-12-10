@@ -4,6 +4,7 @@ import groupRoutes from './routes/group.route.js';
 import groupMemberRoutes from './routes/group_member.route.js';
 import activityRoutes from './routes/activity.route.js';
 import teamRoutes from './routes/team.route.js';
+import teamMemberRoutes from './routes//team_member.route.js';
 import { errorMiddleware } from './middleware/error.middleware.js';
 
 const app = express();
@@ -24,6 +25,7 @@ app.use('/api/groups', groupRoutes);
 app.use('/groupmembers', groupMemberRoutes);
 app.use('/activities', activityRoutes);
 app.use('/teams', teamRoutes);
+app.use('/teamMembers', teamMemberRoutes);
 
 app.use(errorMiddleware);
 
