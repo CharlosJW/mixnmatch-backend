@@ -15,10 +15,6 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-app.get('/', (_req, res) => {
-  res.json({ message: 'API is running' });
-});
-
 app.get('/hc', (_req, res) => {
   res.json({ status: 'ok' });
 });
