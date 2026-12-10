@@ -59,7 +59,8 @@ export class GroupRepository {
 
     async update(
         id: string, 
-        data: Partial<Pick<Group, 'name' | 'inviteCode' | 'requireApproval' | 'membersCanInvite' | 'adminsCanCreateActivities'>>
+        data: Partial<
+            Pick<Group, 'name' | 'inviteCode' | 'requireApproval' | 'membersCanInvite' | 'adminsCanCreateActivities'>>
     ) {
         const {rows} = await pool.query(
             `UPDATE groups
@@ -74,7 +75,8 @@ export class GroupRepository {
                 data.inviteCode, 
                 data.requireApproval, 
                 data.membersCanInvite, 
-                data.adminsCanCreateActivities]
+                data.adminsCanCreateActivities
+            ]
         );
         return rows[0] ? mapRow(rows[0]) : null;
     }

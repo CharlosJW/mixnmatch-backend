@@ -13,7 +13,7 @@ export class GroupMemberService {
   private repo = new GroupMemberRepository();
   private groupRepo = new GroupRepository();
 
-  async getAll(filters?: { groupId?: string; userId?: string }) {
+  async getAll(filters?: { groupId?: string, userId?: string }) {
     if (filters?.groupId && filters?.userId) {
       const groupMember = await this.repo.findByGroupAndUser(
         filters.groupId,
@@ -44,11 +44,11 @@ export class GroupMemberService {
   }
 
   async create(body: {
-    groupId?: string;
-    userId?: string;
-    role?: GroupMemberRole;
-    status?: GroupMemberStatus;
-    muted?: boolean;
+    groupId?: string,
+    userId?: string,
+    role?: GroupMemberRole,
+    status?: GroupMemberStatus,
+    muted?: boolean
   }) {
     if (!body.groupId?.trim()) throw new AppError(400, "Group ID is required");
     if (!body.userId?.trim()) throw new AppError(400, "User ID is required");
@@ -81,16 +81,16 @@ export class GroupMemberService {
       body.userId.trim(),
       role,
       status,
-      body.muted ?? false,
+      body.muted ?? false
     );
   }
 
   async update(
     id: string,
     body: {
-      role?: GroupMemberRole;
-      status?: GroupMemberStatus;
-      muted?: boolean;
+      role?: GroupMemberRole,
+      status?: GroupMemberStatus,
+      muted?: boolean
     },
   ) {
     if (body.role !== undefined && !ROLES.includes(body.role)) {

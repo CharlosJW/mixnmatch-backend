@@ -88,11 +88,7 @@ export class ActivityRepository {
   async update(
     id: string,
     data: Partial<
-      Pick<
-        Activity,
-        "name" | "joinMode" | "status" | "pickDeadline" | "randomizeAfterDeadline"
-      >
-    >
+      Pick<Activity, "name" | "joinMode" | "status" | "pickDeadline" | "randomizeAfterDeadline">>
   ) {
     const {rows} = await pool.query(
       `UPDATE activities

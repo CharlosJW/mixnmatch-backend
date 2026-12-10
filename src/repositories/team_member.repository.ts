@@ -96,7 +96,7 @@ export class TeamMemberRepository {
     return mapRow(rows[0]);
   }
 
-  async update( id: string, data: Partial<Pick<TeamMember, "teamId" | "placedBy" | "lastReadAt">>) {
+  async update(id: string, data: Partial<Pick<TeamMember, "teamId" | "placedBy" | "lastReadAt">>) {
     const {rows} = await pool.query(
       `UPDATE team_members
        SET team_id = COALESCE($1, team_id),

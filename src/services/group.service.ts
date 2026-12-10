@@ -41,7 +41,8 @@ export class GroupService {
             inviteCode, 
             body.requireApproval ?? false, 
             body.membersCanInvite ?? true, 
-            body.adminsCanCreateActivities ?? true);
+            body.adminsCanCreateActivities ?? true
+        );
     }
 
     async update(id: string, body: {name?: string, inviteCode?: string, requireApproval?: boolean, membersCanInvite?: boolean, adminsCanCreateActivities?: boolean}) {

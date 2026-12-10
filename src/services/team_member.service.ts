@@ -13,11 +13,7 @@ export class TeamMemberService {
   private activityRepo = new ActivityRepository();
   private groupMemberRepo = new GroupMemberRepository();
 
-  async getAll(filters?: {
-    teamId?: string;
-    activityId?: string;
-    userId?: string;
-  }) {
+  async getAll(filters?: {teamId?: string, activityId?: string, userId?: string}) {
     if (filters?.activityId && filters?.userId) {
       const member = await this.repo.findByActivityAndUser(
         filters.activityId,
@@ -45,11 +41,11 @@ export class TeamMemberService {
   }
 
   async create(body: {
-    teamId?: string;
-    activityId?: string;
-    userId?: string;
-    placedBy?: TeamMemberPlacedBy;
-    lastReadAt?: string | Date | null;
+    teamId?: string,
+    activityId?: string,
+    userId?: string,
+    placedBy?: TeamMemberPlacedBy,
+    lastReadAt?: string | Date | null
   }) {
     if (!body.teamId?.trim()) throw new AppError(400, "Team ID is required");
     if (!body.userId?.trim()) throw new AppError(400, "User ID is required");
@@ -104,9 +100,9 @@ export class TeamMemberService {
   async update(
     id: string,
     body: {
-      teamId?: string;
-      placedBy?: TeamMemberPlacedBy;
-      lastReadAt?: string | Date | null;
+      teamId?: string,
+      placedBy?: TeamMemberPlacedBy,
+      lastReadAt?: string | Date | null
     }
   ) {
     const current = await this.repo.findById(id);

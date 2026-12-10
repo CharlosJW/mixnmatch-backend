@@ -12,7 +12,7 @@ export class ActivityService {
   private groupRepo = new GroupRepository();
   private memberRepo = new GroupMemberRepository();
 
-  async getAll(filters?: { groupId?: string; createdBy?: string }) {
+  async getAll(filters?: {groupId?: string, createdBy?: string}) {
     if (filters?.groupId) {
       return this.repo.findByGroupId(filters.groupId);
     }
@@ -29,13 +29,13 @@ export class ActivityService {
   }
 
   async create(body: {
-    groupId?: string;
-    createdBy?: string;
-    name?: string;
-    joinMode?: ActivityJoinMode;
-    status?: ActivityStatus;
-    pickDeadline?: string | Date | null;
-    randomizeAfterDeadline?: boolean;
+    groupId?: string,
+    createdBy?: string,
+    name?: string,
+    joinMode?: ActivityJoinMode,
+    status?: ActivityStatus,
+    pickDeadline?: string | Date | null,
+    randomizeAfterDeadline?: boolean
   }) {
     if (!body.groupId?.trim()) throw new AppError(400, "Group ID is required");
     if (!body.createdBy?.trim()) throw new AppError(400, "Creator user ID is required");
@@ -82,11 +82,11 @@ export class ActivityService {
   async update(
     id: string,
     body: {
-      name?: string;
-      joinMode?: ActivityJoinMode;
-      status?: ActivityStatus;
-      pickDeadline?: string | Date | null;
-      randomizeAfterDeadline?: boolean;
+      name?: string,
+      joinMode?: ActivityJoinMode,
+      status?: ActivityStatus,
+      pickDeadline?: string | Date | null,
+      randomizeAfterDeadline?: boolean
     }
   ) {
     if (body.name !== undefined && !body.name.trim()) {

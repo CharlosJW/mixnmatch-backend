@@ -7,7 +7,7 @@ const mapRow = (r: any): User => ({
   email: r.email,
   password: r.password,
   avatarUrl: r.avatar_url,
-  createdAt: r.created_at,
+  createdAt: r.created_at
 });
 
 export class userRepository {

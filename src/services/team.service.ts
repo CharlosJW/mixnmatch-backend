@@ -20,10 +20,10 @@ export class TeamService {
   }
 
   async create(body: {
-    activityId?: string;
-    name?: string;
-    capacity?: number;
-    position?: number;
+    activityId?: string,
+    name?: string,
+    capacity?: number,
+    position?: number
   }) {
     if (!body.activityId?.trim()) throw new AppError(400, "Activity ID is required");
     if (!body.name?.trim()) throw new AppError(400, "Team name is required");
@@ -52,9 +52,9 @@ export class TeamService {
   async update(
     id: string,
     body: {
-      name?: string;
-      capacity?: number;
-      position?: number;
+      name?: string,
+      capacity?: number,
+      position?: number
     }
   ) {
     if (body.name !== undefined && !body.name.trim()) {

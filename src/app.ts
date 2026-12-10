@@ -6,6 +6,7 @@ import activityRoutes from './routes/activity.route.js';
 import teamRoutes from './routes/team.route.js';
 import teamMemberRoutes from './routes//team_member.route.js';
 import messageRoutes from './routes/message.route.js'
+import availabilityRoutes from './routes/availability.route.js'
 import { errorMiddleware } from './middleware/error.middleware.js';
 
 const app = express();
@@ -28,6 +29,7 @@ app.use('/activities', activityRoutes);
 app.use('/teams', teamRoutes);
 app.use('/teamMembers', teamMemberRoutes);
 app.use('/messages', messageRoutes);
+app.use('/availabilities', availabilityRoutes);
 
 app.use(errorMiddleware);
 

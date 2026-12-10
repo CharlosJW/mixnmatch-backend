@@ -59,7 +59,7 @@ export class MessageService {
   private teamRepo = new TeamRepository();
   private teamMemberRepo = new TeamMemberRepository();
 
-  async getAll(filters?: { teamId?: string; senderId?: string }) {
+  async getAll(filters?: { teamId?: string, senderId?: string }) {
     if (filters?.teamId) {
       return this.repo.findByTeamId(filters.teamId);
     }
@@ -76,12 +76,12 @@ export class MessageService {
   }
 
   async create(body: {
-    teamId?: string;
-    senderId?: string;
-    type?: MessageType;
-    body?: string;
-    sharedStart?: string | Date | null;
-    sharedEnd?: string | Date | null;
+    teamId?: string,
+    senderId?: string,
+    type?: MessageType,
+    body?: string,
+    sharedStart?: string | Date | null,
+    sharedEnd?: string | Date | null
   }) {
     if (!body.teamId?.trim()) throw new AppError(400, "Team ID is required");
     if (!body.senderId?.trim()) throw new AppError(400, "Sender ID is required");
@@ -121,10 +121,10 @@ export class MessageService {
   async update(
     id: string,
     body: {
-      type?: MessageType;
-      body?: string;
-      sharedStart?: string | Date | null;
-      sharedEnd?: string | Date | null;
+      type?: MessageType,
+      body?: string,
+      sharedStart?: string | Date | null,
+      sharedEnd?: string | Date | null
     }
   ) {
     const current = await this.repo.findById(id);
@@ -153,7 +153,7 @@ export class MessageService {
       type: body.type,
       body: body.body?.trim(),
       sharedStart: sharedStart ?? undefined,
-      sharedEnd: sharedEnd ?? undefined,
+      sharedEnd: sharedEnd ?? undefined
     });
 
     if (!updated) throw new AppError(404, "Message not found");

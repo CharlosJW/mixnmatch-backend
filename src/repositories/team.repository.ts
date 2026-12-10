@@ -6,7 +6,7 @@ const mapRow = (r: any): Team => ({
   activityId: r.activityId,
   name: r.name,
   capacity: Number(r.capacity),
-  position: Number(r.position ?? 0),
+  position: Number(r.position ?? 0)
 });
 
 export class TeamRepository {

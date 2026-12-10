@@ -60,7 +60,7 @@ export class MessageRepository {
     sharedEnd: Date | string | null = null
   ) {
     const {rows} = await pool.query(
-      `INSERT INTO messages (team_id, sender_id, type, body, shared_start, shared_end)
+      `INSERT INTO messages(team_id, sender_id, type, body, shared_start, shared_end)
        VALUES ($1, $2, $3, $4, $5, $6)
        RETURNING *`,
       [teamId, senderId, type, body, sharedStart, sharedEnd]
