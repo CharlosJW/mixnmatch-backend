@@ -1,5 +1,6 @@
 import { AvailabilityService } from "../services/availability.service.js";
 import { Response, Request, NextFunction } from "express";
+import { AppError } from "../models/app-error.js";
 
 export class AvailabilityController {
   constructor(
@@ -34,9 +35,13 @@ export class AvailabilityController {
 
   create = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      res.status(201).json(await this.service.create(req.body));
+        const actorId = req.user?.userId;
+        if (!actorId) throw new AppError(401, "Unauthorized");
+
+        const {userId: _ignored, ...payload} = req.body ?? {};
+        res.status(201).json(await this.service.create({...payload, userId: actorId}));
     } catch (e) {
-      next(e);
+        next(e);
     }
   };
 

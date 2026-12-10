@@ -11,7 +11,7 @@ export class UserService {
     }
 
     async getById(id: string) {
-        const user = await this.repo.findByID(id);
+        const user = await this.repo.findById(id);
         if(!user) throw new AppError(404, "User not found");
         return user;
     }

@@ -10,6 +10,15 @@ const mapRow = (r: any): User => ({
   createdAt: r.created_at
 });
 
+export interface UserWithPassword {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+  avatarUrl: string | null;
+  createdAt: Date;
+};
+
 export class userRepository {
     async findAll(){
         const {rows} = await pool.query(
@@ -18,7 +27,26 @@ export class userRepository {
         return rows.map(mapRow);
     }
 
-    async findByID(id: string){
+    async findByEmailWithPassword(email: string) {
+        const { rows } = await pool.query(
+            `SELECT * 
+            FROM users 
+            WHERE LOWER(email) = LOWER($1)`,
+            [email]
+        );
+        if (!rows[0]) return null;
+        const r = rows[0];
+        return {
+            id: r.id,
+            name: r.name,
+            email: r.email,
+            password: r.password,
+            avatarUrl: r.avatar_url ?? r.avatarUrl ?? null,
+            createdAt: r.created_at ?? r.createdAt,
+        };
+    }
+
+    async findById(id: string){
         const {rows} = await pool.query(
             `SELECT * 
             FROM users 
@@ -56,4 +84,6 @@ export class userRepository {
             [id]);
         return (rowCount ?? 0) > 0;
     }
+
+
 }

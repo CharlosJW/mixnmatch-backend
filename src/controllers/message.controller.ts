@@ -1,5 +1,6 @@
 import { MessageService } from "../services/message.service.js";
 import { Response, Request, NextFunction } from "express";
+import { AppError } from "../models/app-error.js";
 
 export class MessageController {
   constructor(
@@ -27,7 +28,11 @@ export class MessageController {
 
   create = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      res.status(201).json(await this.service.create(req.body));
+      const actorId = req.user?.userId;
+      if (!actorId) throw new AppError(401, "Unauthorized");
+
+      const { senderId: _ignored, ...payload } = req.body ?? {};
+      res.status(201).json(await this.service.create({...payload, senderId: actorId}));
     } catch (e) {
       next(e);
     }

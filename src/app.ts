@@ -7,6 +7,7 @@ import teamRoutes from './routes/team.route.js';
 import teamMemberRoutes from './routes//team_member.route.js';
 import messageRoutes from './routes/message.route.js'
 import availabilityRoutes from './routes/availability.route.js'
+import authRoutes from './routes/auth.route.js'
 import { errorMiddleware } from './middleware/error.middleware.js';
 
 const app = express();
@@ -22,14 +23,15 @@ app.get('/hc', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/api/users', userRoutes);
-app.use('/api/groups', groupRoutes);
+app.use('/users', userRoutes);
+app.use('/groups', groupRoutes);
 app.use('/groupmembers', groupMemberRoutes);
 app.use('/activities', activityRoutes);
 app.use('/teams', teamRoutes);
 app.use('/teamMembers', teamMemberRoutes);
 app.use('/messages', messageRoutes);
 app.use('/availabilities', availabilityRoutes);
+app.use('/auth', authRoutes);
 
 app.use(errorMiddleware);
 
