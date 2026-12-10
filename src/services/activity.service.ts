@@ -41,10 +41,7 @@ export class ActivityService {
     if (!body.createdBy?.trim()) throw new AppError(400, "Creator user ID is required");
     if (!body.name?.trim()) throw new AppError(400, "Activity name is required");
     if (!body.joinMode || !JOIN_MODES.includes(body.joinMode)) {
-      throw new AppError(
-        400,
-        "Invalid joinMode. Must be self_pick, random, or admin_assign"
-      );
+      throw new AppError(400, "Invalid joinMode. Must be self_pick, random, or admin_assign");
     }
 
     const status: ActivityStatus = body.status ?? "draft";
@@ -68,10 +65,7 @@ export class ActivityService {
       (membership.role === "admin" && group.adminsCanCreateActivities);
 
     if (!canCreate) {
-      throw new AppError(
-        403,
-        "You do not have permission to create activities in this group"
-      );
+      throw new AppError(403, "You do not have permission to create activities in this group");
     }
 
     return this.repo.create(
@@ -99,25 +93,18 @@ export class ActivityService {
       throw new AppError(400, "Activity name cannot be empty");
     }
     if (body.joinMode !== undefined && !JOIN_MODES.includes(body.joinMode)) {
-      throw new AppError(
-        400,
-        "Invalid joinMode. Must be self_pick, random, or admin_assign"
-      );
+      throw new AppError(400, "Invalid joinMode. Must be self_pick, random, or admin_assign");
     }
     if (body.status !== undefined && !STATUSES.includes(body.status)) {
       throw new AppError(400, "Invalid status. Must be draft, picking, or final");
     }
 
     const updated = await this.repo.update(id, {
-      ...(body.name !== undefined ? { name: body.name.trim() } : {}),
-      ...(body.joinMode !== undefined ? { joinMode: body.joinMode } : {}),
-      ...(body.status !== undefined ? { status: body.status } : {}),
-      ...(body.pickDeadline !== undefined
-        ? { pickDeadline: body.pickDeadline as unknown as Date }
-        : {}),
-      ...(body.randomizeAfterDeadline !== undefined
-        ? { randomizeAfterDeadline: body.randomizeAfterDeadline }
-        : {}),
+      name: body.name?.trim(),
+      joinMode: body.joinMode,
+      status: body.status,
+      pickDeadline: body.pickDeadline as unknown as Date | undefined,
+      randomizeAfterDeadline: body.randomizeAfterDeadline
     });
 
     if (!updated) throw new AppError(404, "Activity not found");

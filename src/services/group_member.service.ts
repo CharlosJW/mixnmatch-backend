@@ -101,9 +101,9 @@ export class GroupMemberService {
     }
 
     const updated = await this.repo.update(id, {
-      ...(body.role !== undefined ? { role: body.role } : {}),
-      ...(body.status !== undefined ? { status: body.status } : {}),
-      ...(body.muted !== undefined ? { muted: body.muted } : {}),
+      role: body.role,
+      status: body.status,
+      muted: body.muted
     });
     if (!updated) throw new AppError(404, "Group member not found");
     return updated;

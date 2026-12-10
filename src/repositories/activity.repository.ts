@@ -3,15 +3,13 @@ import type { Activity, ActivityJoinMode, ActivityStatus } from "../models/activ
 
 const mapRow = (r: any): Activity => ({
   id: r.id,
-  groupId: r.group_id ?? r.groupId,
-  createdBy: r.created_by ?? r.createdBy,
+  groupId: r.groupId,
+  createdBy: r.createdBy,
   name: r.name,
-  joinMode: r.join_mode ?? r.joinMode,
+  joinMode: r.joinMode,
   status: r.status,
-  pickDeadline: r.pick_deadline ?? r.pickDeadline ?? null,
-  randomizeAfterDeadline: Boolean(
-    r.randomize_after_deadline ?? r.randomizeAfterDeadline ?? false
-  ),
+  pickDeadline: r.pickDeadline ?? null,
+  randomizeAfterDeadline: Boolean(r.randomizeAfterDeadline ?? false)
 });
 
 export class ActivityRepository {

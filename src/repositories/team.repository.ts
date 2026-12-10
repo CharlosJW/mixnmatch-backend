@@ -3,7 +3,7 @@ import type { Team } from "../models/team.model.js";
 
 const mapRow = (r: any): Team => ({
   id: r.id,
-  activityId: r.activity_id ?? r.activityId,
+  activityId: r.activityId,
   name: r.name,
   capacity: Number(r.capacity),
   position: Number(r.position ?? 0),

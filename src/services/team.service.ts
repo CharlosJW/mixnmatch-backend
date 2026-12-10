@@ -78,9 +78,9 @@ export class TeamService {
     }
 
     const updated = await this.repo.update(id, {
-      ...(body.name !== undefined ? { name: body.name.trim() } : {}),
-      ...(capacity !== undefined ? { capacity } : {}),
-      ...(position !== undefined ? { position } : {}),
+      name: body.name?.trim(),
+      capacity,
+      position
     });
 
     if (!updated) throw new AppError(404, "Team not found");

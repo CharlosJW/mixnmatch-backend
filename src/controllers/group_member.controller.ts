@@ -11,12 +11,7 @@ export class GroupMemberController {
             const groupId = typeof req.query.groupId === "string" ? req.query.groupId : undefined;
             const userId = typeof req.query.userId === "string" ? req.query.userId : undefined;
 
-            res.status(200).json(
-                await this.service.getAll({
-                    ...(groupId ? { groupId } : {}),
-                    ...(userId ? { userId } : {}),
-                })
-            );
+            res.status(200).json(await this.service.getAll({groupId, userId}));
         } catch (e) {
             next(e);
         }
