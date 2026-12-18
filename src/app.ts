@@ -21,10 +21,10 @@ app.get('/hc', (_req, res) => {
 
 app.use('/users', userRoutes);
 app.use('/groups', groupRoutes);
-app.use('/groupmembers', groupMemberRoutes);
+app.use('/group-members', groupMemberRoutes);
 app.use('/activities', activityRoutes);
 app.use('/teams', teamRoutes);
-app.use('/teamMembers', teamMemberRoutes);
+app.use('/team-members', teamMemberRoutes);
 app.use('/messages', messageRoutes);
 app.use('/availabilities', availabilityRoutes);
 app.use('/auth', authRoutes);
