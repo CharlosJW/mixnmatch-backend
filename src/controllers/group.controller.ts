@@ -1,3 +1,4 @@
+import { AppError } from "../models/app-error.js";
 import { GroupService } from "../services/group.service.js";
 import { Response, Request, NextFunction } from "express";
 
@@ -33,7 +34,9 @@ export class GroupController {
 
     create = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.status(201).json(await this.service.create(req.body));
+            const actorId = (req as Request & {user?: {userId?: string}}).user?.userId;
+            if(!actorId) throw new AppError(401, "Unauthorized");
+            res.status(201).json(await this.service.create({creatorUserId: actorId, ...req.body}));
         } catch(e) {
             next(e);
         }

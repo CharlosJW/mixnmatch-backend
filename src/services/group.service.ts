@@ -3,7 +3,8 @@ import { GroupRepository } from '../repositories/group.repository.js';
 import { AppError } from '../models/app-error.js';
 
 function generateInviteCode(length = 10) {
-    return crypto.randomBytes(length).toString().slice(0, length).toUpperCase();
+    const bytes = Math.ceil(length / 2);
+    return crypto.randomBytes(bytes).toString("hex").slice(0, length).toUpperCase();
 }
 
 export class GroupService {
@@ -26,17 +27,22 @@ export class GroupService {
     }
 
     async create(body: {
+        creatorUserId?: string,
         name?: string, 
         inviteCode?: string, 
         requireApproval?: boolean, 
         membersCanInvite?: boolean, 
         adminsCanCreateActivities?: boolean
     }) {
+        if(!body.creatorUserId) {
+            throw new AppError(401, "Unauthorized");
+        }
         if(!body.name?.trim()) {
             throw new AppError(400, "Group name is required");
         }
         const inviteCode = body.inviteCode?.trim().toUpperCase() || generateInviteCode();
         return this.repo.create(
+            body.creatorUserId, 
             body.name.trim(), 
             inviteCode, 
             body.requireApproval ?? false, 
@@ -45,8 +51,26 @@ export class GroupService {
         );
     }
 
-    async update(id: string, body: {name?: string, inviteCode?: string, requireApproval?: boolean, membersCanInvite?: boolean, adminsCanCreateActivities?: boolean}) {
-        const updated = this.repo.update(id, {
+    async update(
+        id: string, 
+        body: {
+            name?: string, 
+            inviteCode?: string, 
+            requireApproval?: boolean, 
+            membersCanInvite?: boolean, 
+            adminsCanCreateActivities?: boolean
+        }
+    ) {
+        const name = body.name?.trim();
+        if(body.name !== undefined && !name) {
+            throw new AppError(400, "Group name cannot be empty");
+        }
+        const code = body.inviteCode?.trim().toUpperCase();
+        if(body.inviteCode !== undefined && !code) {
+            throw new AppError(400, "Invite code cannot be empty");
+        }
+
+        const updated = await this.repo.update(id, {
             name: body.name?.trim(),
             inviteCode: body.inviteCode?.trim().toUpperCase(),
             requireApproval: body.requireApproval,
@@ -58,7 +82,7 @@ export class GroupService {
     }
 
     async delete(id: string) {
-        const ok = this.repo.remove(id)
+        const ok = await this.repo.remove(id)
         if(!ok) throw new AppError(404, "Group not found");
     }
 }

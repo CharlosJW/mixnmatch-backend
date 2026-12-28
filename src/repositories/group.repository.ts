@@ -5,7 +5,7 @@ import { Group } from "../models/group.model.js";
 const mapRow = (r: any): Group => ({
   id: r.id,
   name: r.name,
-  inviteCode: r.inviteCode,
+  inviteCode: r.inviteCode ?? r.invite_code,
   requireApproval: r.requireApproval,
   membersCanInvite: r.membersCanInvite,
   adminsCanCreateActivities: r.adminsCanCreateActivities,
@@ -42,19 +42,39 @@ export class GroupRepository {
     }
 
     async create(
+        creatorUserId: string,
         name: string, 
         inviteCode: string, 
         requireApproval: boolean, 
         membersCanInvite: boolean, 
-        AdminsCanCreateActivity: boolean
+        adminsCanCreateActivity: boolean
     ) {
-        const {rows} = await pool.query(
-            `INSERT INTO groups(name, invite_code, require_approval, members_can_invite, admins_can_create_activities)
-            VALUES ($1, $2, $3, $4, $5)
-            RETURNING *`,
-            [name, inviteCode, membersCanInvite, AdminsCanCreateActivity]
-        );
-        return mapRow(rows[0]);
+        const client = await pool.connect();
+        try {
+            await client.query(`BEGIN`);
+            const {rows} = await client.query(
+                `INSERT INTO groups(name, invite_code, require_approval, members_can_invite, admins_can_create_activities)
+                VALUES ($1, $2, $3, $4, $5)
+                RETURNING *`,
+                [name, inviteCode, requireApproval, membersCanInvite, adminsCanCreateActivity]
+            );
+            const group = mapRow(rows[0]);
+            
+            await client.query(
+                `INSERT INTO group_members(group_id, user_id, role, status, muted)
+                VALUES($1, $2, 'owner', 'active', false)`,
+                [group.id, creatorUserId]
+            );
+    
+            await client.query(`COMMIT`);
+            return group;
+        } catch (e) {
+            await client.query('ROLLBACK');
+            throw e;
+        } finally {
+            client.release();
+        }
+
     }
 
     async update(
@@ -64,18 +84,20 @@ export class GroupRepository {
     ) {
         const {rows} = await pool.query(
             `UPDATE groups
-            SET name = COALESCE($1, name)
-                invite_code = COALESCE($2, invite_code)
-                require_approval = COALESCE($3, require_approval)
-                members_can_invite = COALESCE($4, members_can_invite)
+            SET name = COALESCE($1, name),
+                invite_code = COALESCE($2, invite_code),
+                require_approval = COALESCE($3, require_approval),
+                members_can_invite = COALESCE($4, members_can_invite),
                 admins_can_create_activities = COALESCE($5, admins_can_create_activities)
+            WHERE id = $6
             RETURNING *`,
             [
-                data.name, 
-                data.inviteCode, 
-                data.requireApproval, 
-                data.membersCanInvite, 
-                data.adminsCanCreateActivities
+                data.name ?? null, 
+                data.inviteCode ?? null, 
+                data.requireApproval ?? null, 
+                data.membersCanInvite ?? null, 
+                data.adminsCanCreateActivities ?? null,
+                id
             ]
         );
         return rows[0] ? mapRow(rows[0]) : null;

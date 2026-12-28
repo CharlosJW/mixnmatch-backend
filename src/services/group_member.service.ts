@@ -91,7 +91,7 @@ export class GroupMemberService {
       role?: GroupMemberRole,
       status?: GroupMemberStatus,
       muted?: boolean
-    },
+    }
   ) {
     if (body.role !== undefined && !ROLES.includes(body.role)) {
       throw new AppError(400, "Invalid role. Must be owner, admin, or member");
