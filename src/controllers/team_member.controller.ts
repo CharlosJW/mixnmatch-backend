@@ -32,8 +32,7 @@ export class TeamMemberController {
       const actorId = req.user?.userId;
       if (!actorId) throw new AppError(401, "Unauthorized");
 
-      const {userId: _ignored, ...rest} = req.body ?? {};
-      res.status(201).json(await this.service.create({...rest, userId: actorId}));
+      res.status(201).json(await this.service.create(actorId, req.body ?? {}));
     } catch (e) {
       next(e);
     }

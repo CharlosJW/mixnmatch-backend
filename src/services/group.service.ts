@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { GroupRepository } from '../repositories/group.repository.js';
 import { AppError } from '../models/app-error.js';
+import { GroupMemberRepository } from '../repositories/group_member.repository.js';
 
 function generateInviteCode(length = 10) {
     const bytes = Math.ceil(length / 2);
@@ -9,6 +10,7 @@ function generateInviteCode(length = 10) {
 
 export class GroupService {
     private repo = new GroupRepository();
+    private memberRepo = new GroupMemberRepository();
 
     async getAll() {
         return this.repo.findAll();
@@ -52,7 +54,8 @@ export class GroupService {
     }
 
     async update(
-        id: string, 
+        id: string,
+        actorId: string,
         body: {
             name?: string, 
             inviteCode?: string, 
@@ -61,18 +64,21 @@ export class GroupService {
             adminsCanCreateActivities?: boolean
         }
     ) {
-        const name = body.name?.trim();
-        if(body.name !== undefined && !name) {
-            throw new AppError(400, "Group name cannot be empty");
+        const group = await this.repo.findById(id);
+        if(!group) throw new AppError(404, "Group not found");
+        
+        const actor = await this.memberRepo.findByGroupAndUser(id, actorId);
+        if(!actor || actor.status !== "active" || (actor.role !== "owner" && actor.role !== "admin")) {
+            throw new AppError(403, "Only the owner or admins can change group settings");
         }
-        const code = body.inviteCode?.trim().toUpperCase();
-        if(body.inviteCode !== undefined && !code) {
-            throw new AppError(400, "Invite code cannot be empty");
+
+        if(body.name !== undefined && !body.name.trim()) {
+            throw new AppError(400, "Group name cannot be empty");
         }
 
         const updated = await this.repo.update(id, {
             name: body.name?.trim(),
-            inviteCode: body.inviteCode?.trim().toUpperCase(),
+            inviteCode: body.inviteCode?.trim().toUpperCase() ? generateInviteCode() : undefined,
             requireApproval: body.requireApproval,
             membersCanInvite: body.membersCanInvite,
             adminsCanCreateActivities: body.adminsCanCreateActivities

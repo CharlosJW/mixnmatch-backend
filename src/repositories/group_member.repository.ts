@@ -84,7 +84,7 @@ export class GroupMemberRepository {
           muted = COALESCE($3, muted)
       WHERE id = $4
       RETURNING *`,
-      [data.role ?? null, data.status ?? null, data.muted ?? null],
+      [data.role ?? null, data.status ?? null, data.muted ?? null, id],
     );
     return rows[0] ? mapRow(rows[0]) : null;
   }

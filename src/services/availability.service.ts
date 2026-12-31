@@ -3,7 +3,7 @@ import { AvailabilityRepository } from "../repositories/availability.repository.
 import { TeamRepository } from "../repositories/team.repository.js";
 import { TeamMemberRepository } from "../repositories/team_member.repository.js";
 
-const DATE_ONLY_REGEX = /^\d{2}-\d{2}-\d{4}$/;
+const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 function parseWeekStart(value: unknown): string {
   if (typeof value === "string") {
@@ -15,7 +15,7 @@ function parseWeekStart(value: unknown): string {
       }
     }
   }
-  throw new AppError(400, "weekStart must be a valid DD-MM-YYYY date");
+  throw new AppError(400, "weekStart must be a valid YYYY-MM-DD date");
 }
 
 function parseTimestamp(value: unknown, fieldName: string): Date {

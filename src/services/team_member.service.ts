@@ -40,13 +40,16 @@ export class TeamMemberService {
     return member;
   }
 
-  async create(body: {
-    teamId?: string,
-    activityId?: string,
-    userId?: string,
-    placedBy?: TeamMemberPlacedBy,
-    lastReadAt?: string | Date | null
-  }) {
+  async create(
+    actorId: string, 
+    body: {
+      teamId?: string,
+      activityId?: string,
+      userId?: string,
+      placedBy?: TeamMemberPlacedBy,
+      lastReadAt?: string | Date | null
+    }
+  ) {
     if (!body.teamId?.trim()) throw new AppError(400, "Team ID is required");
     if (!body.userId?.trim()) throw new AppError(400, "User ID is required");
     if (!body.placedBy || !PLACED_BY_VALUES.includes(body.placedBy)) {
@@ -67,10 +70,15 @@ export class TeamMemberService {
     const activity = await this.activityRepo.findById(activityId);
     if (!activity) throw new AppError(404, "Activity not found");
 
-    const groupMembership = await this.groupMemberRepo.findByGroupAndUser(
-      activity.groupId,
-      userId
-    );
+    if(body.placedBy !== "self") {
+      const actorMembership = await this.groupMemberRepo.findByGroupAndUser(activity.groupId, actorId);
+      const isManager = actorMembership?.status === "active" && 
+        (actorMembership.role === "owner" || actorMembership.role === "admin");
+
+      if(!isManager) throw new AppError(403, "Only the owner or admins can place other members");
+    }
+
+    const groupMembership = await this.groupMemberRepo.findByGroupAndUser(activity.groupId,userId);
     if (!groupMembership || groupMembership.status !== "active") {
       throw new AppError(403, "User must be an active member of the parent group");
     }

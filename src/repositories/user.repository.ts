@@ -1,4 +1,4 @@
-import { pool } from "../config/db.js"
+import { pool } from "../config/db.js";
 import { User } from "../models/user.model.js";
 
 const mapRow = (r: any): User => ({
@@ -23,12 +23,13 @@ export class userRepository {
     async findAll(){
         const {rows} = await pool.query(
             `SELECT * 
-            FROM users`);
+            FROM users`
+        );
         return rows.map(mapRow);
     }
 
     async findByEmailWithPassword(email: string) {
-        const { rows } = await pool.query(
+        const {rows} = await pool.query(
             `SELECT * 
             FROM users 
             WHERE LOWER(email) = LOWER($1)`,
@@ -51,7 +52,8 @@ export class userRepository {
             `SELECT * 
             FROM users 
             WHERE id = $1`, 
-            [id]);
+            [id]
+        );
         return rows[0] ? mapRow(rows[0]) : null;
     }
 
@@ -60,7 +62,8 @@ export class userRepository {
             `INSERT INTO users(name, email, password, avatar_url) 
             VALUES ($1, $2, $3, $4)
             RETURNING *`, 
-            [name, email, password, avatarUrl ?? null]);
+            [name, email, password, avatarUrl ?? null]
+        );
         return mapRow(rows[0]);
     }
 
@@ -73,7 +76,8 @@ export class userRepository {
                 avatar_url = COALESCE($4, avatar_url)
             WHERE id: $5
             RETURNING *`, 
-            [data.name, data.email, data.password, data.avatarUrl, id]);
+            [data.name, data.email, data.password, data.avatarUrl, id]
+        );
         return rows[0] ? mapRow(rows[0]) : null;
     }
 
@@ -81,7 +85,8 @@ export class userRepository {
         const {rowCount} = await pool.query(
             `DELETE FROM users
             WHERE id = $1`, 
-            [id]);
+            [id]
+        );
         return (rowCount ?? 0) > 0;
     }
 

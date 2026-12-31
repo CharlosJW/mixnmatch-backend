@@ -40,7 +40,9 @@ export class GroupMemberController {
 
     update = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            res.status(200).json(await this.service.update(req.params.id as string, req.body));
+            const actorId = req.user?.userId;
+            if (!actorId) throw new AppError(401, "Unauthorized");
+            res.status(200).json(await this.service.update(req.params.id as string, actorId, req.body));
         } catch (e) {
             next(e);
         }

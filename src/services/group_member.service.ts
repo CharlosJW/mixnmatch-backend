@@ -87,6 +87,7 @@ export class GroupMemberService {
 
   async update(
     id: string,
+    actorId: string,
     body: {
       role?: GroupMemberRole,
       status?: GroupMemberStatus,
@@ -98,6 +99,29 @@ export class GroupMemberService {
     }
     if (body.status !== undefined && !STATUS.includes(body.status)) {
       throw new AppError(400, "Invalid status. Must be pending or active");
+    }
+
+    const target = await this.repo.findById(id);
+    if(!target) throw new AppError(404, "Group member not found");
+    
+    const actor = await this.repo.findByGroupAndUser(target.groupId, actorId);
+    if(!actor || actor.status !== "active") {
+      throw new AppError(403, "You are not a member of this group");
+    }
+
+    if(body.muted !== undefined && target.userId !== actorId) {
+      throw new AppError(403, "You can only mute the group for yourself");
+    }
+
+    if(body.role !== undefined) {
+      if(actor.role !== "owner") throw new AppError(403, "Only the owner can change admins");
+      if(body.role === "owner" || target.role === "owner") {
+        throw new AppError(400, "The owner role cannot be changed");
+      } 
+    }
+
+    if(body.status !== undefined && actor.role !== "owner" && actor.role !== "admin") {
+      throw new AppError(403, "Only the owner or admins can approve members");
     }
 
     const updated = await this.repo.update(id, {
