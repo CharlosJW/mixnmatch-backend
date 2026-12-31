@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "start": "tsx src/app.ts",
     "dev": "npx tsx src/app.ts"
   },
   "keywords": [],
