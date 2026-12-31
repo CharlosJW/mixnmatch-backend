@@ -3,12 +3,12 @@ import type { TeamMember, TeamMemberPlacedBy } from "../models/team_member.model
 
 const mapRow = (r: any): TeamMember => ({
   id: r.id,
-  teamId: r.teamId,
-  activityId: r.activityId,
-  userId: r.userId,
-  placedBy: r.placedBy,
-  lastReadAt: r.lastReadAt ?? null,
-  joinedAt: r.joinedAt,
+  teamId: r.teamId ?? r.team_id,
+  activityId: r.activityId ?? r.activity_id,
+  userId: r.userId ?? r.user_id,
+  placedBy: r.placedBy ?? r.placed_by,
+  lastReadAt: r.lastReadAt ?? r.last_read_at ?? null,
+  joinedAt: r.joinedAt ?? r.joined_at
 });
 
 export class TeamMemberRepository {

@@ -6,8 +6,8 @@ const mapRow = (r: any): User => ({
   name: r.name,
   email: r.email,
   password: r.password,
-  avatarUrl: r.avatar_url,
-  createdAt: r.created_at
+  avatarUrl: r.avatarUrl ?? r.avatar_url,
+  createdAt: r.createdAt ?? r.created_at
 });
 
 export interface UserWithPassword {

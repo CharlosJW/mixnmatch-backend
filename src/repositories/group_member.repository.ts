@@ -3,12 +3,12 @@ import { GroupMember, GroupMemberRole, GroupMemberStatus } from "../models/group
 
 const mapRow = (r: any): GroupMember => ({
   id: r.id,
-  groupId: r.groupId,
-  userId: r.userId,
+  groupId: r.groupId ?? r.group_id,
+  userId: r.userId ?? r.user_id,
   role: r.role,
   status: r.status,
   muted: r.muted,
-  joinedAt: r.joinedAt
+  joinedAt: r.joinedAt ?? r.joined_at
 });
 
 export class GroupMemberRepository {

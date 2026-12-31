@@ -3,13 +3,13 @@ import type { Message, MessageType } from "../models/message.model.js";
 
 const mapRow = (r: any): Message => ({
   id: r.id,
-  teamId: r.teamId,
-  senderId: r.senderId,
+  teamId: r.teamId ?? r.team_id,
+  senderId: r.senderId ?? r.sender_id,
   type: r.type,
   body: r.body,
-  sharedStart: r.sharedStart ?? null,
-  sharedEnd: r.sharedEnd ?? null,
-  sentAt: r.sentAt,
+  sharedStart: r.sharedStart ?? r.shared_start ?? null,
+  sharedEnd: r.sharedEnd ?? r.shared_end ?? null,
+  sentAt: r.sentAt ?? r.sent_at
 });
 
 export class MessageRepository {

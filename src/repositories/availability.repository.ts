@@ -3,13 +3,13 @@ import type { Availability } from "../models/availability.model.js";
 
 const mapRow = (r: any): Availability => ({
   id: r.id,
-  teamId: r.teamId,
-  userId: r.userId,
+  teamId: r.teamId ?? r.team_id,
+  userId: r.userId ?? r.user_id,
   weekStart:
     r.week_start instanceof Date 
     ? r.week_start.toISOString().slice(0, 10) : String(r.week_start ?? r.weekStart).slice(0, 10),
-  freeFrom: r.freeFrom,
-  freeUntil: r.freeUntil
+  freeFrom: r.freeFrom ?? r.free_from,
+  freeUntil: r.freeUntil ?? r.free_until
 });
 
 export class AvailabilityRepository {

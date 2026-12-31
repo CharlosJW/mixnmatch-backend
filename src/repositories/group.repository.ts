@@ -6,10 +6,10 @@ const mapRow = (r: any): Group => ({
   id: r.id,
   name: r.name,
   inviteCode: r.inviteCode ?? r.invite_code,
-  requireApproval: r.requireApproval,
-  membersCanInvite: r.membersCanInvite,
-  adminsCanCreateActivities: r.adminsCanCreateActivities,
-  createdAt: r.createdAt
+  requireApproval: r.requireApproval ?? r.require_approval,
+  membersCanInvite: r.membersCanInvite ?? r.members_can_invite,
+  adminsCanCreateActivities: r.adminsCanCreateActivities ?? r.admins_can_create_activities,
+  createdAt: r.createdAt ?? r.created_at
 });
 
 export class GroupRepository {
